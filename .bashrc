@@ -135,5 +135,9 @@ dashboard
 # Added by Antigravity CLI installer
 export PATH="/home/guilherme-heats/.local/bin:$PATH"
 
+# editor
+export EDITOR="$HOME/.local/bin/lazyvim"
+export VISUAL="$HOME/.local/bin/lazyvim"
+
 # opencode
 export PATH=/home/guilherme-heats/.opencode/bin:$PATH

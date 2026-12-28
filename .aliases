@@ -19,6 +19,10 @@ alias h="history"
 alias grep="grep --color=auto"
 alias mkdir="mkdir -p"
 
+# Visualizadores de Markdown
+alias md='glow -p'
+alias mdp='mdcat -p'
+
 # == Alises de Produtividade ==
 alias update='sudo apt update && sudo apt upgrade -y'
 # Limpeza completa do sistema (remove órfãos e pacotes 'rc' fantasmas)
@@ -163,13 +167,22 @@ alias minix-down="vbx_manage minix-lab down"
 # Fazer conexão via SSH com o laboratório.
 alias minix-ssh="ssh -p 2224 root@localhost"
 
-# == Docker - Containers ==
+# == Docker - Podman - LXC==
 # Ligar o Docker - Serviço e Socket.
 alias docker-on="sudo systemctl start docker"
 # Desligar o Docker - Completamente.
 alias docker-off="sudo systemctl stop docker docker.socket"
 # Ver status do Docker.
 alias docker-status="sudo systemctl status docker"
+# Ligar o Podman - Serviço e Socket.
+# Desligar o Podman - Completamente.
+# Ver status do Podman.
+# Ligar o LXC - Serviço de FUSE e Monitor.
+alias lxc-on="sudo systemctl start lxc-monitord.service lxcfs.service"
+# Desligar o LXC - Completamente.
+alias lxc-off="sudo systemctl stop lxc-monitord.service lxcfs.service"
+# Ver status do LXC.
+alias lxc-status="sudo systemctl status lxc"
 
 # == zRAM ===
 alias zram-top="watch -n 2 \"zramctl && echo && free -h\""
@@ -177,6 +190,9 @@ alias zram-top="watch -n 2 \"zramctl && echo && free -h\""
 # == SCRIPTS ==
 # terminal preferido (WezTerm->Kitty->Ghostty)
 alias t='terminal-emulator.sh'
+# Lutris: sincronizar configuracao versionada
+alias lutris-sync='$HOME/Projects/lutris-config/sync.sh'
+
 # -- VirtualBox Labs - debian, freebsd, minix
 # -- Função interna para gerenciar os comandos.
 vbx_manage() {
