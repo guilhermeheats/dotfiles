@@ -8,7 +8,9 @@ DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd)"
 warn() { printf '\033[1;33mAVISO: %s\033[0m\n' "$*"; }
 
 # 1) pacotes do sistema
-sudo apt-get install -y zsh zoxide surfraw w3m glow
+sudo apt-get install -y zsh zoxide surfraw w3m 
+# glow: existe no Debian 13, não no Runner do Ubuntu no CI
+sudo apt-get install -y glow || warn "glow não instalado - Instale manualmente"
 
 # mdcat não está no apt do Debian 13: verifica cargo e instala
 if ! command -v mdcat >/dev/null; then
