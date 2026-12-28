@@ -29,7 +29,7 @@ jobs:
       - name: Sanidade (arquivos e permissões)
         run: |
           [ -x install.sh ] || { echo 'install.sh não é executável'; exit 1; }
-          for f in .zshrc .aliases .p10k.zsh .bashrc completions/_cht; do
+          for f in .zshrc .aliases .p10k.zsh .bashrc .zshenv .profile completions/_cht; do
             [ -f "$f" ] || { echo "faltando: $f"; exit 1; }
           done
   smoke:
@@ -51,7 +51,7 @@ jobs:
       - name: Verificar simlinks e cht.sh
         run: |
           export HOME=/tmp/smoke-home
-          for f in .zshrc .aliases .p10k.zsh .bashrc; do
+          for f in .zshrc .aliases .p10k.zsh .bashrc .zshenv .profile; do
             [ -L "$HOME/$f" ] || { echo "link ausente: $f"; exit 1; } 
           done 
           [ -x "$HOME/.local/bin/cht.sh" ] || { echo 'cht.sh não instalado'; exit 1; }

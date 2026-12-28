@@ -12,6 +12,7 @@
 | `.p10k.zsh` | Tema do powerlevel10k (gerado pelo `p10k configure`) |
 | `.aliases` | Aliases e funções (dashboard, atalhos) |
 | `.bashrc` | Config do bash |
+| `.zshenv`, `.profile` | Ambiente (cargo env, EDITOR/VISUAL) |
 | `install.sh` | Instala o ambiente completo (zsh, plugins, cht.sh + completion) |
 | `completions/_cht` | Autocomplete do cht.sh para o zsh |
 
@@ -20,7 +21,7 @@
 
 Os arquivos reais moral neste; o home tem **symlinks** apontando para cá:
 
-- `~/.zshrc` → `~/Projects/dotfiles/.zshrc` (e o mesmo para `.aliases`, `.p10k.zsh` e `.bashrc`)
+- `~/.zshrc` → `~/Projects/dotfiles/.zshrc` (e o mesmo para `.aliases`, `.p10k.zsh`, `.bashrc`, `.zshenv` e `.profile`)
 
 Assim, toda edição já nasce versionada - Bastando commitar.
 

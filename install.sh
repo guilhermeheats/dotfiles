@@ -8,10 +8,18 @@ DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd)"
 warn() { printf '\033[1;33mAVISO: %s\033[0m\n' "$*"; }
 
 # 1) pacotes do sistema
-sudo apt-get install -y zsh zoxide surfraw w3m
+sudo apt-get install -y zsh zoxide surfraw w3m glow
+
+# mdcat não está no apt do Debian 13: verifica cargo e instala
+if ! command -v mdcat >/dev/null; then
+  command -v cargo >/dev/null || sudo apt-get install -y cargo rustc || warn "cargo não instalado"
+  if command -v cargo >/dev/null; then
+    cargo install mdcat || warn "mdcat não instalado - Rode: cargo install mdcat"
+  fi
+fi
 
 # 2) syslinks dos dotfiles no HOME - Antes do OMZ para não gerar template
-for f in .zshrc .aliases .p10k.zsh .bashrc; do
+for f in .zshrc .aliases .p10k.zsh .bashrc .zshenv .profile; do
   if [ -e "$HOME/$f" ]; then
     warn "$HOME/$f já existe - pulando"
   else
